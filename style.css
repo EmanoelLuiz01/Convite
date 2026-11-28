@@ -1,0 +1,44 @@
+:root{--bg:#000;--line:rgba(255,255,255,.6);--cell:48px;--win:#d4d0c8;--blue:#0a14c8;--green:#2cff2c}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%}
+body{background-color:var(--bg);
+background-image:linear-gradient(var(--line) 1.5px,transparent 1.5px),linear-gradient(90deg,var(--line) 1.5px,transparent 1.5px);
+background-size:var(--cell) var(--cell);background-position:center top;overflow-x:hidden}
+.page{position:relative;max-width:520px;margin:0 auto;padding:calc(max(12px,env(safe-area-inset-top,0px)) + 62px) 16px calc(max(16px,env(safe-area-inset-bottom,0px)) + 130px);display:flex;flex-direction:column;align-items:center;gap:22px}
+h1{margin:0;text-align:center;color:#fff;font-family:'Silkscreen','Courier New',monospace;font-size:clamp(22px,6vw,36px);letter-spacing:2px;text-transform:uppercase;text-shadow:3px 3px 0 #000;background:#000;padding:4px 10px}
+.stack{width:100%}
+.term{background:var(--win);border:2px solid #fff;border-right-color:#555;border-bottom-color:#555;box-shadow:4px 4px 0 #000}
+.bar{display:flex;justify-content:space-between;align-items:center;background:var(--blue);color:#fff;padding:4px 8px;font-family:'Space Mono',monospace;font-size:12px;font-weight:700}
+.body{margin:6px;padding:12px;background:#000;color:var(--green);font-family:'Space Mono',monospace;font-size:clamp(12px,3.4vw,15px);line-height:1.6}
+.cursor{display:inline-block;width:9px;height:1em;background:var(--green);vertical-align:text-bottom;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.ok{display:block;margin:20px auto 0;width:min(52vw,200px);padding:2px 0;text-align:center;text-decoration:none;color:#111;background:var(--win);font-family:'VT323','Courier New',monospace;font-size:30px;line-height:1.2;border:2px solid #fff;border-right-color:#444;border-bottom-color:#444;box-shadow:0 0 0 2px #000,4px 4px 0 2px #000}
+.ok:active{border:2px solid #444;border-right-color:#fff;border-bottom-color:#fff}
+.art{position:fixed;left:max(8px,env(safe-area-inset-left,0px));right:max(8px,env(safe-area-inset-right,0px));bottom:max(8px,env(safe-area-inset-bottom,0px));display:flex;justify-content:space-between;align-items:flex-end;pointer-events:none;z-index:5}
+.hand{width:min(26vw,110px);height:auto;display:block}
+.tux{width:min(22vw,92px);height:auto;display:block}
+.snd{position:absolute;top:max(12px,env(safe-area-inset-top,0px));right:16px;width:46px;height:46px;display:grid;place-items:center;padding:0;cursor:pointer;appearance:none;-webkit-appearance:none;font-size:22px;line-height:1;background:var(--win);border:2px solid #fff;border-right-color:#444;border-bottom-color:#444;box-shadow:0 0 0 2px #000,3px 3px 0 2px #000}
+.snd:active{border:2px solid #444;border-right-color:#fff;border-bottom-color:#fff}
+.confirm{cursor:pointer;appearance:none;-webkit-appearance:none;width:min(84vw,320px);margin-top:16px}
+.ov{position:fixed;inset:0;z-index:50;display:none;align-items:center;justify-content:center;padding:16px;background:rgba(0,0,0,.82)}
+.ov.open{display:flex}
+.ov .term{width:min(100%,460px)}
+.ov .bar span:last-child{cursor:pointer;padding:0 4px}
+.in{background:transparent;border:0;outline:0;color:var(--green);font:inherit;font-size:16px;width:55%;caret-color:var(--green);padding:0}
+.in::placeholder{color:#1a9a1a}
+.res a{display:block;margin-top:14px;text-align:center;text-decoration:none;color:#111;background:var(--win);font-family:'VT323',monospace;font-size:24px;border:2px solid #fff;border-right-color:#444;border-bottom-color:#444}
+html{-webkit-text-size-adjust:100%}
+button,a{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.body{overflow-wrap:anywhere}
+#line{display:flex;gap:6px;white-space:nowrap}
+.in{flex:1;min-width:0;width:auto}
+@media (max-width:480px){
+:root{--cell:36px}
+.page{gap:18px;padding-left:12px;padding-right:12px}
+h1{font-size:clamp(18px,5.6vw,26px);letter-spacing:1px}
+.ok{font-size:26px;min-height:46px}
+.snd{width:42px;height:42px;font-size:20px;right:12px}
+.bar{font-size:11px}
+.body{padding:10px;font-size:clamp(11px,3.3vw,14px)}
+.ov{align-items:flex-start;padding:calc(max(16px,env(safe-area-inset-top,0px)) + 40px) 12px 16px}
+}

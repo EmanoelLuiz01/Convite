@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Convite de Aniversário.exe</title>
+<link href="https://fonts.googleapis.com/css2?family=VT323&family=Silkscreen:wght@700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="page">
+<button class="snd" id="snd" type="button" aria-label="Ligar ou desligar a música" title="Música">🔇</button>
+<h1>Convite de Aniversário</h1>
+<section class="stack">
+<div class="term">
+<div class="bar"><span>terminal</span><span>✕</span></div>
+<div class="body">noel@aniversario:~$ sudo celebrar<br>noel@aniversario:~$ echo "Você foi convidado!"<br>Você foi convidado!<br>noel@aniversario:~$ cat data.txt<br>Data: 12/12<br>noel@aniversario:~$ cat horario.txt<br>Horário: 17h<br><span id="extra"></span>noel@aniversario:~$ <span class="cursor"></span></div>
+</div>
+<a class="ok" href="https://www.google.com/maps/search/?api=1&query=66+R.+Cinq%C3%BCenta+e+Seis%2C+Abreu+e+Lima%2C+Pernambuco" target="_blank" rel="noopener">Endereço</a>
+<button class="ok confirm" id="cf" type="button">Confirmar presença</button>
+<button class="ok" id="lst" type="button" style="cursor:pointer">Convidados</button>
+</section>
+<section class="art">
+<img class="hand" alt="" src="img/hand.png">
+<img class="tux" alt="Tux" src="img/tux.png">
+</section>
+</main>
+<div class="ov" id="ov"><div class="term"><div class="bar"><span>confirmar_presenca.sh</span><span id="cx">✕</span></div><div class="body"><div>noel@aniversario:~$ ./confirmar_presenca.sh</div><div>[?] Digite seu nome e aperte Enter:</div><div id="line">convidado@festa:~$ <input class="in" id="nm" maxlength="40" autocomplete="off" placeholder="seu nome"></div><div class="res" id="res"></div></div></div></div>
+<div class="ov" id="ov2"><div class="term"><div class="bar"><span>lista.txt</span><span id="cx2">✕</span></div><div class="body"><div>noel@aniversario:~$ cat lista.txt</div><div id="out"></div></div></div></div>
+<script src="script.js"></script>
+</body>
+</html>
