@@ -24,39 +24,22 @@ go();
 })();
 (function(){
 var ov=document.getElementById('ov'),nm=document.getElementById('nm'),line=document.getElementById('line'),res=document.getElementById('res');
-function open(){ov.classList.add('open');line.style.display='';res.textContent='';nm.value='';setTimeout(function(){nm.focus()},50)}
+var KEY='fa446a58-bd28-4bc0-a24f-1de87949262c';
+var K='presenca',cf=document.getElementById('cf');
+function saved(){try{return localStorage.getItem(K)}catch(e){return null}}
+function lock(){cf.textContent='Presença confirmada ✓';cf.disabled=true;cf.style.cursor='default';cf.style.opacity='.85'}
+function open(){if(saved())return;ov.classList.add('open');line.style.display='';res.textContent='';nm.value='';setTimeout(function(){nm.focus()},50)}
 function close(){ov.classList.remove('open')}
 function addTop(name){var x=document.getElementById('extra');var t=function(s){x.appendChild(document.createTextNode(s))};t('convidado@festa:~$ ./confirmar_presenca.sh');x.appendChild(document.createElement('br'));t('[✓] ');var n=document.createElement('b');n.style.color='#fff';n.textContent=name;x.appendChild(n);t(' confirmou presença!');x.appendChild(document.createElement('br'))}
-function done(name){addTop(name);if(window.sendName)window.sendName(name);
+function sendMail(name){if(!KEY||KEY.indexOf('COLE')===0)return;try{fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({access_key:KEY,subject:'Confirmação de presença: '+name,from_name:'Convite de aniversário',name:name,message:name+' confirmou presença no aniversário.'})})}catch(e){}}
+function done(name){if(saved())return;sendMail(name);try{localStorage.setItem(K,name)}catch(e){}addTop(name);lock();
 line.style.display='none';res.textContent='';
 var a=document.createElement('div');a.textContent='[✓] Presença confirmada, '+name+'!';
 var b=document.createElement('div');b.textContent='Nos vemos dia 12/12 às 17h :D';
 res.appendChild(a);res.appendChild(b);setTimeout(close,2200)}
-document.getElementById('cf').addEventListener('click',open);
+cf.addEventListener('click',open);
+var prev=saved();if(prev){addTop(prev);lock()}
 document.getElementById('cx').addEventListener('click',close);
 ov.addEventListener('click',function(e){if(e.target===ov)close()});
 nm.addEventListener('keydown',function(e){if(e.key==='Enter'){var v=nm.value.trim();if(v)done(v)}else if(e.key==='Escape')close()});
-})();
-(function(){
-var DB='';
-var K='convidados';
-function load(){try{return JSON.parse(localStorage.getItem(K))||[]}catch(e){return []}}
-window.sendName=function(n){
-try{var l=load();l.push(n);localStorage.setItem(K,JSON.stringify(l))}catch(e){}
-if(DB){try{fetch(DB+'/convidados.json',{method:'POST',body:JSON.stringify({nome:n,t:Date.now()})})}catch(e){}}};
-var b=document.getElementById('lst'),o=document.getElementById('ov2'),out=document.getElementById('out');
-function show(l){out.textContent='';
-if(!l.length){out.textContent='(ninguém confirmou ainda)';return}
-l.forEach(function(x,i){var d=document.createElement('div');d.textContent=(i+1)+'. '+x;out.appendChild(d)});
-var t=document.createElement('div');t.textContent='Total: '+l.length;out.appendChild(t)}
-b.addEventListener('click',function(){
-o.classList.add('open');out.textContent='Carregando...';
-if(!DB){show(load());return}
-fetch(DB+'/convidados.json').then(function(r){return r.json()}).then(function(obj){
-var a=Object.keys(obj||{}).map(function(k){return obj[k]}).filter(function(v){return v&&typeof v.nome==='string'});
-a.sort(function(x,y){return (x.t||0)-(y.t||0)});
-show(a.map(function(v){return v.nome}))
-}).catch(function(){out.textContent='Erro ao carregar a lista.'})});
-document.getElementById('cx2').addEventListener('click',function(){o.classList.remove('open')});
-o.addEventListener('click',function(e){if(e.target===o)o.classList.remove('open')});
 })();
